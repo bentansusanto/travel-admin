@@ -7,6 +7,7 @@ import {
   IconHotelService,
   IconInnerShadowTop,
   IconListDetails,
+  IconNews,
   IconUsers
 } from "@tabler/icons-react";
 import Image from "next/image";
@@ -77,6 +78,12 @@ export const appMenu = {
           url: "/dashboard/services/health-tourism"
         }
       ]
+    },
+    {
+      title: "Articles",
+      url: "/dashboard/articles",
+      icon: IconNews,
+      roles: ["owner", "admin", "developer"]
     },
     {
       title: "User Management",

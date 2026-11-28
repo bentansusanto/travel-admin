@@ -11,6 +11,7 @@ import "./services/role.service";
 import "./services/sales.service";
 import "./services/user.service";
 import "./services/add-ons.service";
+import "./services/article.service";
 
 export const store = configureStore({
   reducer: {

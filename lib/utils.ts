@@ -55,3 +55,31 @@ export function formatMultilingual(val: any, lang: string = "id"): string {
   }
   return String(val || "");
 }
+
+/**
+ * Returns the destination customer website URL for previewing articles.
+ * - Local dev: http://localhost:3200/articles (or /articles/:slug)
+ * - Staging: https://staging.pacifictravelindo.com/articles (or /articles/:slug)
+ * - Production: https://pacifictravelindo.com/articles (or /articles/:slug)
+ */
+export function getArticlePreviewUrl(slug?: string): string {
+  let baseUrl = "https://pacifictravelindo.com";
+
+  if (process.env.NEXT_PUBLIC_TRAVELER_SITE_URL) {
+    baseUrl = process.env.NEXT_PUBLIC_TRAVELER_SITE_URL.replace(/\/$/, "");
+  } else if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) {
+      baseUrl = "http://localhost:3200";
+    } else if (host.includes("staging")) {
+      baseUrl = "https://staging.pacifictravelindo.com";
+    } else {
+      baseUrl = "https://pacifictravelindo.com";
+    }
+  } else if (process.env.NODE_ENV === "development") {
+    baseUrl = "http://localhost:3200";
+  }
+
+  const cleanSlug = slug?.trim();
+  return cleanSlug ? `${baseUrl}/articles/${cleanSlug}` : `${baseUrl}/articles`;
+}
