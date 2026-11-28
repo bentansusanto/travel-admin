@@ -150,7 +150,9 @@ export const baseApi = createApi({
     "Entertainments",
     "Visas",
     "DocumentVisas",
-    "DocumentCategories"
+    "DocumentCategories",
+    "Articles",
+    "ArticleCategories"
   ],
   endpoints: () => ({})
 });
